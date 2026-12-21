@@ -1,0 +1,232 @@
+{
+  "seed": 42,
+  "dataset_stats": {
+    "total_rows": 1315032,
+    "sample_rows": 150000,
+    "class_names": [
+      "No Accident",
+      "Property Damage",
+      "Personal Injury",
+      "Fatal"
+    ],
+    "full_counts": {
+      "0": 1230013,
+      "1": 61581,
+      "2": 22988,
+      "3": 450
+    },
+    "full_pct": {
+      "0": 93.53483413331386,
+      "1": 4.68285182413812,
+      "2": 1.7480943429513502,
+      "3": 0.03421969959666381
+    },
+    "sample_counts": {
+      "0": 140302,
+      "1": 7024,
+      "2": 2622,
+      "3": 52
+    },
+    "sample_pct": {
+      "0": 93.53466666666667,
+      "1": 4.682666666666667,
+      "2": 1.748,
+      "3": 0.034666666666666665
+    }
+  },
+  "split_sizes": {
+    "train": 105000,
+    "val": 22500,
+    "test": 22500
+  },
+  "split_class_counts": {
+    "train": {
+      "0": 98211,
+      "1": 4917,
+      "2": 1835,
+      "3": 37
+    },
+    "val": {
+      "0": 21046,
+      "1": 1053,
+      "2": 394,
+      "3": 7
+    },
+    "test": {
+      "0": 21045,
+      "1": 1054,
+      "2": 393,
+      "3": 8
+    }
+  },
+  "feature_summary": {
+    "numeric_cols": [
+      "Latitude",
+      "Longitude",
+      "Year",
+      "Month",
+      "DayOfWeek",
+      "IsWeekend",
+      "Hour",
+      "IsNight"
+    ],
+    "categorical_cols": [
+      "SubAgency",
+      "Belts",
+      "Commercial License",
+      "HAZMAT",
+      "Commercial Vehicle",
+      "Alcohol",
+      "Work Zone",
+      "State",
+      "VehicleType",
+      "Make",
+      "Color",
+      "Violation Type",
+      "Article",
+      "Race",
+      "Gender",
+      "Driver State",
+      "DL State",
+      "Arrest Type"
+    ],
+    "encoded_feature_count": 159
+  },
+  "raw_balanced_weights": {
+    "0": 0.267281669059474,
+    "1": 5.338621110433191,
+    "2": 14.30517711171662,
+    "3": 709.4594594594595
+  },
+  "tempered_class_weights": {
+    "0": 0.5169929100669312,
+    "1": 2.310545630459003,
+    "2": 3.782218543621801,
+    "3": 26.635680195171656
+  },
+  "baseline_training": {
+    "epochs_run": 25,
+    "best_val_epoch": 9,
+    "final_train_loss": 0.12084276229143143,
+    "final_val_loss": 0.46329984068870544,
+    "min_val_loss": 0.3324902653694153
+  },
+  "improved_training": {
+    "epochs_run": 35,
+    "best_restored_epoch": 32,
+    "best_val_loss": 0.3558470904827118,
+    "final_train_loss": 0.3221065402030945
+  },
+  "validation_comparison": {
+    "Baseline ANN": {
+      "loss": 0.46329984068870544,
+      "accuracy": 0.8830666542053223,
+      "macro_f1": 0.39156163266606375,
+      "weighted_f1": 0.8944584167237468
+    },
+    "Improved Regularized ANN": {
+      "loss": 0.3558470606803894,
+      "accuracy": 0.9047999978065491,
+      "macro_f1": 0.37430719381620714,
+      "weighted_f1": 0.9035532975226965
+    }
+  },
+  "test_metrics": {
+    "loss": 0.35697442293167114,
+    "accuracy": 0.9069777727127075,
+    "macro_f1": 0.4033281671097976,
+    "weighted_f1": 0.9066520010990453
+  },
+  "test_classification_report_text": "                 precision    recall  f1-score   support\n\n    No Accident     0.9526    0.9534    0.9530     21045\nProperty Damage     0.2602    0.2116    0.2334      1054\nPersonal Injury     0.2059    0.3028    0.2451       393\n          Fatal     0.3333    0.1250    0.1818         8\n\n       accuracy                         0.9070     22500\n      macro avg     0.4380    0.3982    0.4033     22500\n   weighted avg     0.9069    0.9070    0.9067     22500\n",
+  "test_classification_report_dict": {
+    "No Accident": {
+      "precision": 0.9526160858418004,
+      "recall": 0.9533856022808268,
+      "f1-score": 0.9530006887215903,
+      "support": 21045.0
+    },
+    "Property Damage": {
+      "precision": 0.2602100350058343,
+      "recall": 0.21157495256166983,
+      "f1-score": 0.23338566195709054,
+      "support": 1054.0
+    },
+    "Personal Injury": {
+      "precision": 0.20588235294117646,
+      "recall": 0.30279898218829515,
+      "f1-score": 0.2451081359423275,
+      "support": 393.0
+    },
+    "Fatal": {
+      "precision": 0.3333333333333333,
+      "recall": 0.125,
+      "f1-score": 0.18181818181818182,
+      "support": 8.0
+    },
+    "accuracy": 0.9069777777777778,
+    "macro avg": {
+      "precision": 0.4380104517805361,
+      "recall": 0.39818988425769797,
+      "f1-score": 0.4033281671097976,
+      "support": 22500.0
+    },
+    "weighted avg": {
+      "precision": 0.9069175704359727,
+      "recall": 0.9069777777777778,
+      "f1-score": 0.9066520010990453,
+      "support": 22500.0
+    }
+  },
+  "test_confusion_matrix_raw": [
+    [
+      20064,
+      595,
+      385,
+      1
+    ],
+    [
+      757,
+      223,
+      74,
+      0
+    ],
+    [
+      234,
+      39,
+      119,
+      1
+    ],
+    [
+      7,
+      0,
+      0,
+      1
+    ]
+  ],
+  "test_confusion_matrix_pct": [
+    [
+      95.34,
+      2.83,
+      1.83,
+      0.0
+    ],
+    [
+      71.82,
+      21.16,
+      7.02,
+      0.0
+    ],
+    [
+      59.54,
+      9.92,
+      30.28,
+      0.25
+    ],
+    [
+      87.5,
+      0.0,
+      0.0,
+      12.5
+    ]
+  ]
+}

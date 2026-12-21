@@ -1,0 +1,13 @@
+tensorflow==2.22.0
+torch
+torchvision
+streamlit
+pillow
+opencv-python-headless
+pandas
+numpy
+scikit-learn
+joblib
+matplotlib
+seaborn
+msvc-runtime; sys_platform == "win32"

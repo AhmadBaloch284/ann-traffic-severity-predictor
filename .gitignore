@@ -1,0 +1,42 @@
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Data (large raw datasets)
+data/
+*.csv
+
+# Model weights and checkpoints
+saved_models/
+models/
+*.h5
+*.keras
+*.pt
+*.pth
+*.pkl
+*.joblib
+*.onnx
+checkpoints/
+
+# Images and plots
+plots/
+sample_images/
+assets/
+*.png
+*.jpg
+*.jpeg
+
+# Build and caches
+build/
+dist/
+.cache/
+node_modules/
+
+# Secrets
+.env

@@ -1,0 +1,41 @@
+PART 1: TRAFFIC VIOLATION CLASSIFIER (RESNET-18) RESULTS
+=========================================================
+Classes (23): ['bus', 'car', 'green_light', 'motorcycle', 'no_entry', 'no_left_turn', 'no_overtaking', 'no_right_turn', 'no_stopping', 'no_u-turn', 'person', 'red_light', 'speed_limit_100', 'speed_limit_120', 'speed_limit_20', 'speed_limit_30', 'speed_limit_40', 'speed_limit_50', 'speed_limit_60', 'speed_limit_70', 'speed_limit_80', 'stop_sign', 'truck']
+
+Experiment 1 (Feature Extraction - Frozen Backbone):
+  Best Val Loss: 0.9828 | Best Val Acc: 0.6684
+
+Experiment 2 (Partial Fine-Tuning - layer4 + fc):
+  Best Val Loss: 0.1883 | Best Val Acc: 0.9430
+
+Untouched Test Set Classification Report:
+                 precision    recall  f1-score   support
+
+            bus     0.7660    0.8000    0.7826        45
+            car     0.7778    0.8750    0.8235        56
+    green_light     1.0000    0.9744    0.9870        39
+     motorcycle     0.8667    0.8125    0.8387        16
+       no_entry     1.0000    1.0000    1.0000        30
+   no_left_turn     1.0000    0.9615    0.9804        26
+  no_overtaking     1.0000    1.0000    1.0000        31
+  no_right_turn     0.9630    1.0000    0.9811        26
+    no_stopping     1.0000    1.0000    1.0000        48
+      no_u-turn     1.0000    1.0000    1.0000         9
+         person     0.9259    0.8929    0.9091        28
+      red_light     1.0000    1.0000    1.0000        29
+speed_limit_100     0.9804    0.9615    0.9709        52
+speed_limit_120     0.9792    0.9216    0.9495        51
+ speed_limit_20     0.9615    1.0000    0.9804        50
+ speed_limit_30     0.9818    0.9000    0.9391        60
+ speed_limit_40     0.9800    1.0000    0.9899        49
+ speed_limit_50     0.8889    0.9412    0.9143        51
+ speed_limit_60     0.9444    0.8947    0.9189        57
+ speed_limit_70     0.9672    1.0000    0.9833        59
+ speed_limit_80     0.8871    0.9649    0.9244        57
+      stop_sign     1.0000    1.0000    1.0000        60
+          truck     0.7917    0.6909    0.7379        55
+
+       accuracy                         0.9350       984
+      macro avg     0.9418    0.9387    0.9396       984
+   weighted avg     0.9361    0.9350    0.9347       984
+
