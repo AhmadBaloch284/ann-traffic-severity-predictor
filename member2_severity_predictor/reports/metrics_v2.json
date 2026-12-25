@@ -1,0 +1,645 @@
+{
+  "created_at": "2026-12-25T22:57:55",
+  "seed": 42,
+  "config": {
+    "sample_size": 150000,
+    "top_k": 15,
+    "epochs_max": 35,
+    "epochs_run": 35,
+    "batch_size": 256,
+    "lr": 0.001,
+    "l2": 0.0001,
+    "weight_power": 0.5,
+    "batchnorm": true,
+    "use_focal_loss": false,
+    "focal_gamma": null,
+    "focal_alpha": null,
+    "monitor": "val_loss"
+  },
+  "dataset_stats": {
+    "total_rows": 1315032,
+    "sample_rows": 150000,
+    "class_names": [
+      "No Accident",
+      "Property Damage",
+      "Personal Injury",
+      "Fatal"
+    ],
+    "full_counts": {
+      "0": 1230013,
+      "1": 61581,
+      "2": 22988,
+      "3": 450
+    },
+    "full_pct": {
+      "0": 93.53483413331386,
+      "1": 4.68285182413812,
+      "2": 1.7480943429513502,
+      "3": 0.03421969959666381
+    },
+    "sample_counts": {
+      "0": 140302,
+      "1": 7024,
+      "2": 2622,
+      "3": 52
+    },
+    "sample_pct": {
+      "0": 93.53466666666667,
+      "1": 4.682666666666667,
+      "2": 1.748,
+      "3": 0.034666666666666665
+    }
+  },
+  "feature_summary": {
+    "encoded_feature_count": 159,
+    "scaled_numeric_cols": [
+      "Latitude",
+      "Longitude",
+      "Year",
+      "Month",
+      "DayOfWeek",
+      "IsWeekend",
+      "Hour",
+      "IsNight"
+    ],
+    "passthrough_onehot_count": 151
+  },
+  "raw_balanced_weights": {
+    "0": 0.267281669059474,
+    "1": 5.338621110433191,
+    "2": 14.30517711171662,
+    "3": 709.4594594594595
+  },
+  "tempered_class_weights": {
+    "0": 0.5169929100669312,
+    "1": 2.310545630459003,
+    "2": 3.782218543621801,
+    "3": 26.635680195171656
+  },
+  "val_metrics": {
+    "loss": 0.3297927975654602,
+    "accuracy": 0.9224888682365417,
+    "macro_f1": 0.3707464185188203,
+    "weighted_f1": 0.9094991312180692,
+    "per_class_recall": {
+      "No Accident": 0.9773828756058158,
+      "Property Damage": 0.09021842355175688,
+      "Personal Injury": 0.22842639593908629,
+      "Fatal": 0.14285714285714285
+    },
+    "classification_report_text": "                 precision    recall  f1-score   support\n\n    No Accident     0.9455    0.9774    0.9612     21046\nProperty Damage     0.2617    0.0902    0.1342      1053\nPersonal Injury     0.2394    0.2284    0.2338       394\n          Fatal     0.1667    0.1429    0.1538         7\n\n       accuracy                         0.9225     22500\n      macro avg     0.4033    0.3597    0.3707     22500\n   weighted avg     0.9009    0.9225    0.9095     22500\n",
+    "classification_report_dict": {
+      "No Accident": {
+        "precision": 0.9455297632728108,
+        "recall": 0.9773828756058158,
+        "f1-score": 0.9611924955024416,
+        "support": 21046.0
+      },
+      "Property Damage": {
+        "precision": 0.26170798898071623,
+        "recall": 0.09021842355175688,
+        "f1-score": 0.134180790960452,
+        "support": 1053.0
+      },
+      "Personal Injury": {
+        "precision": 0.2393617021276596,
+        "recall": 0.22842639593908629,
+        "f1-score": 0.23376623376623376,
+        "support": 394.0
+      },
+      "Fatal": {
+        "precision": 0.16666666666666666,
+        "recall": 0.14285714285714285,
+        "f1-score": 0.15384615384615385,
+        "support": 7.0
+      },
+      "accuracy": 0.9224888888888889,
+      "macro avg": {
+        "precision": 0.40331653026196335,
+        "recall": 0.35972120948845043,
+        "f1-score": 0.3707464185188203,
+        "support": 22500.0
+      },
+      "weighted avg": {
+        "precision": 0.9009188038907214,
+        "recall": 0.9224888888888889,
+        "f1-score": 0.9094991312180692,
+        "support": 22500.0
+      }
+    },
+    "confusion_matrix_raw": [
+      [
+        20570,
+        238,
+        233,
+        5
+      ],
+      [
+        905,
+        95,
+        53,
+        0
+      ],
+      [
+        274,
+        30,
+        90,
+        0
+      ],
+      [
+        6,
+        0,
+        0,
+        1
+      ]
+    ],
+    "confusion_matrix_pct": [
+      [
+        97.74,
+        1.13,
+        1.11,
+        0.02
+      ],
+      [
+        85.94,
+        9.02,
+        5.03,
+        0.0
+      ],
+      [
+        69.54,
+        7.61,
+        22.84,
+        0.0
+      ],
+      [
+        85.71,
+        0.0,
+        0.0,
+        14.29
+      ]
+    ]
+  },
+  "test_metrics": {
+    "loss": 0.3326988220214844,
+    "accuracy": 0.9251555800437927,
+    "macro_f1": 0.3857790821458801,
+    "weighted_f1": 0.9120347654972755,
+    "per_class_recall": {
+      "No Accident": 0.9792349726775956,
+      "Property Damage": 0.1015180265654649,
+      "Personal Injury": 0.2544529262086514,
+      "Fatal": 0.125
+    }
+  },
+  "test_classification_report_text": "                 precision    recall  f1-score   support\n\n    No Accident     0.9463    0.9792    0.9625     21045\nProperty Damage     0.3092    0.1015    0.1529      1054\nPersonal Injury     0.2681    0.2545    0.2611       393\n          Fatal     0.2500    0.1250    0.1667         8\n\n       accuracy                         0.9252     22500\n      macro avg     0.4434    0.3651    0.3858     22500\n   weighted avg     0.9044    0.9252    0.9120     22500\n",
+  "test_classification_report_dict": {
+    "No Accident": {
+      "precision": 0.9463195114111218,
+      "recall": 0.9792349726775956,
+      "f1-score": 0.9624959133155855,
+      "support": 21045.0
+    },
+    "Property Damage": {
+      "precision": 0.3092485549132948,
+      "recall": 0.1015180265654649,
+      "f1-score": 0.15285714285714286,
+      "support": 1054.0
+    },
+    "Personal Injury": {
+      "precision": 0.2680965147453083,
+      "recall": 0.2544529262086514,
+      "f1-score": 0.26109660574412535,
+      "support": 393.0
+    },
+    "Fatal": {
+      "precision": 0.25,
+      "recall": 0.125,
+      "f1-score": 0.16666666666666666,
+      "support": 8.0
+    },
+    "accuracy": 0.9251555555555555,
+    "macro avg": {
+      "precision": 0.4434161452674312,
+      "recall": 0.365051481362928,
+      "f1-score": 0.3857790821458801,
+      "support": 22500.0
+    },
+    "weighted avg": {
+      "precision": 0.9043824011031367,
+      "recall": 0.9251555555555555,
+      "f1-score": 0.9120347654972755,
+      "support": 22500.0
+    }
+  },
+  "test_confusion_matrix_raw": [
+    [
+      20608,
+      219,
+      215,
+      3
+    ],
+    [
+      889,
+      107,
+      58,
+      0
+    ],
+    [
+      273,
+      20,
+      100,
+      0
+    ],
+    [
+      7,
+      0,
+      0,
+      1
+    ]
+  ],
+  "test_confusion_matrix_pct": [
+    [
+      97.92,
+      1.04,
+      1.02,
+      0.01
+    ],
+    [
+      84.35,
+      10.15,
+      5.5,
+      0.0
+    ],
+    [
+      69.47,
+      5.09,
+      25.45,
+      0.0
+    ],
+    [
+      87.5,
+      0.0,
+      0.0,
+      12.5
+    ]
+  ],
+  "v1_test_metrics_ref": {
+    "loss": 0.35697442293167114,
+    "accuracy": 0.9069777727127075,
+    "macro_f1": 0.4033281671097976,
+    "weighted_f1": 0.9066520010990453
+  },
+  "sensitivity_comparison": [
+    {
+      "scenario": "1. Baseline safe (red_light)",
+      "v1": {
+        "probs": {
+          "No Accident": 0.5251980480597463,
+          "Property Damage": 0.4169500515151371,
+          "Personal Injury": 0.05776534664376238,
+          "Fatal": 8.655378135415418e-05
+        },
+        "pred": "No Accident",
+        "crash_pct": 47.4802,
+        "max_abs_x": 2.8411
+      },
+      "v2": {
+        "probs": {
+          "No Accident": 0.4914648901345022,
+          "Property Damage": 0.4227530462492695,
+          "Personal Injury": 0.08561901351728446,
+          "Fatal": 0.0001630500989438527
+        },
+        "pred": "No Accident",
+        "crash_pct": 50.8535,
+        "max_abs_x": 1.5466
+      }
+    },
+    {
+      "scenario": "2. Alcohol only (Yes)",
+      "v1": {
+        "probs": {
+          "No Accident": 0.17620858678088025,
+          "Property Damage": 0.8145062386559183,
+          "Personal Injury": 0.00927870075440138,
+          "Fatal": 6.473808800103857e-06
+        },
+        "pred": "Property Damage",
+        "crash_pct": 82.3791,
+        "max_abs_x": 21.7249
+      },
+      "v2": {
+        "probs": {
+          "No Accident": 0.337955492432548,
+          "Property Damage": 0.4485769803204809,
+          "Personal Injury": 0.2134301475439288,
+          "Fatal": 3.7379703042297456e-05
+        },
+        "pred": "Property Damage",
+        "crash_pct": 66.2045,
+        "max_abs_x": 1.5466
+      }
+    },
+    {
+      "scenario": "3. Late night only (Hour=3)",
+      "v1": {
+        "probs": {
+          "No Accident": 0.5003445225773728,
+          "Property Damage": 0.445283479417845,
+          "Personal Injury": 0.054312837217973066,
+          "Fatal": 5.916078680913729e-05
+        },
+        "pred": "No Accident",
+        "crash_pct": 49.9655,
+        "max_abs_x": 2.8411
+      },
+      "v2": {
+        "probs": {
+          "No Accident": 0.44701461488925803,
+          "Property Damage": 0.4370926167740609,
+          "Personal Injury": 0.1157479846188311,
+          "Fatal": 0.00014478371784995
+        },
+        "pred": "No Accident",
+        "crash_pct": 55.2985,
+        "max_abs_x": 1.5466
+      }
+    },
+    {
+      "scenario": "4. Seatbelt=No only (Belts=Yes)",
+      "v1": {
+        "probs": {
+          "No Accident": 0.15238993789700125,
+          "Property Damage": 0.1905003156017528,
+          "Personal Injury": 0.656983951647554,
+          "Fatal": 0.00012579485369201653
+        },
+        "pred": "Personal Injury",
+        "crash_pct": 84.761,
+        "max_abs_x": 5.0217
+      },
+      "v2": {
+        "probs": {
+          "No Accident": 0.12169517480246964,
+          "Property Damage": 0.2894010818910456,
+          "Personal Injury": 0.5888887001096226,
+          "Fatal": 1.5043196862201133e-05
+        },
+        "pred": "Personal Injury",
+        "crash_pct": 87.8305,
+        "max_abs_x": 1.5466
+      }
+    },
+    {
+      "scenario": "5. User combo (Alc=Y, Hr=4, Sun, Comm=Y)",
+      "v1": {
+        "probs": {
+          "No Accident": 0.7800676789354822,
+          "Property Damage": 0.011404112804081816,
+          "Personal Injury": 0.2085261197316677,
+          "Fatal": 2.0885287682712887e-06
+        },
+        "pred": "No Accident",
+        "crash_pct": 21.9932,
+        "max_abs_x": 21.7249
+      },
+      "v2": {
+        "probs": {
+          "No Accident": 0.41310151767562836,
+          "Property Damage": 0.5245796360266051,
+          "Personal Injury": 0.062288894278474734,
+          "Fatal": 2.995201929177919e-05
+        },
+        "pred": "Property Damage",
+        "crash_pct": 58.6898,
+        "max_abs_x": 1.9396
+      }
+    },
+    {
+      "scenario": "6. Combined high-risk (Alc=Y,NoBelt,Hr=3,Sun,Comm=Y,WZ=Y)",
+      "v1": {
+        "probs": {
+          "No Accident": 0.432522745877994,
+          "Property Damage": 0.556953969112659,
+          "Personal Injury": 0.010523209395463447,
+          "Fatal": 7.561388349354093e-08
+        },
+        "pred": "Property Damage",
+        "crash_pct": 56.7477,
+        "max_abs_x": 61.2291
+      },
+      "v2": {
+        "probs": {
+          "No Accident": 0.11433884698434928,
+          "Property Damage": 0.7868539397109383,
+          "Personal Injury": 0.0988040082170968,
+          "Fatal": 3.2050876156450136e-06
+        },
+        "pred": "Property Damage",
+        "crash_pct": 88.5661,
+        "max_abs_x": 1.9396
+      }
+    },
+    {
+      "scenario": "7. High-risk w/o Comm/WZ (Alc=Y,NoBelt,Hr=3,Sun)",
+      "v1": {
+        "probs": {
+          "No Accident": 0.0038748848511800335,
+          "Property Damage": 0.9838417597977824,
+          "Personal Injury": 0.012282538014879578,
+          "Fatal": 8.173361579119647e-07
+        },
+        "pred": "Property Damage",
+        "crash_pct": 99.6125,
+        "max_abs_x": 21.7249
+      },
+      "v2": {
+        "probs": {
+          "No Accident": 0.11257658011576173,
+          "Property Damage": 0.6674088155368976,
+          "Personal Injury": 0.2199941249716372,
+          "Fatal": 2.0479375703491706e-05
+        },
+        "pred": "Property Damage",
+        "crash_pct": 88.7423,
+        "max_abs_x": 1.9396
+      }
+    },
+    {
+      "scenario": "8. Commercial Vehicle only (Yes)",
+      "v1": {
+        "probs": {
+          "No Accident": 0.6102472719945321,
+          "Property Damage": 0.034622599439296006,
+          "Personal Injury": 0.3551069898634133,
+          "Fatal": 2.313870275856979e-05
+        },
+        "pred": "No Accident",
+        "crash_pct": 38.9753,
+        "max_abs_x": 15.5581
+      },
+      "v2": {
+        "probs": {
+          "No Accident": 0.6171928822100614,
+          "Property Damage": 0.14978954627779736,
+          "Personal Injury": 0.23289216236094032,
+          "Fatal": 0.00012540915120095493
+        },
+        "pred": "No Accident",
+        "crash_pct": 38.2807,
+        "max_abs_x": 1.5466
+      }
+    },
+    {
+      "scenario": "9. Work Zone only (Yes)",
+      "v1": {
+        "probs": {
+          "No Accident": 0.4356925631526717,
+          "Property Damage": 0.5643022456963134,
+          "Personal Injury": 5.191150920140896e-06,
+          "Fatal": 9.48449591517261e-14
+        },
+        "pred": "Property Damage",
+        "crash_pct": 56.4307,
+        "max_abs_x": 61.2291
+      },
+      "v2": {
+        "probs": {
+          "No Accident": 0.466712179249828,
+          "Property Damage": 0.4668763304424012,
+          "Personal Injury": 0.0663546699788632,
+          "Fatal": 5.6820328907603594e-05
+        },
+        "pred": "Property Damage",
+        "crash_pct": 53.3288,
+        "max_abs_x": 1.5466
+      }
+    },
+    {
+      "scenario": "10. HAZMAT only (Yes)",
+      "v1": {
+        "probs": {
+          "No Accident": 0.6820115392692597,
+          "Property Damage": 0.3161083136639176,
+          "Personal Injury": 0.0018787018339372571,
+          "Fatal": 1.4452328853952418e-06
+        },
+        "pred": "No Accident",
+        "crash_pct": 31.7988,
+        "max_abs_x": 102.4646
+      },
+      "v2": {
+        "probs": {
+          "No Accident": 0.4888123363902038,
+          "Property Damage": 0.4390118799025228,
+          "Personal Injury": 0.07202275975113755,
+          "Fatal": 0.00015302395613585144
+        },
+        "pred": "No Accident",
+        "crash_pct": 51.1188,
+        "max_abs_x": 1.5466
+      }
+    },
+    {
+      "scenario": "11. Warning (car / green_light)",
+      "v1": {
+        "probs": {
+          "No Accident": 0.9957001679402231,
+          "Property Damage": 0.0039637463087294385,
+          "Personal Injury": 0.00031845147042296217,
+          "Fatal": 1.7634280624551938e-05
+        },
+        "pred": "No Accident",
+        "crash_pct": 0.43,
+        "max_abs_x": 2.8411
+      },
+      "v2": {
+        "probs": {
+          "No Accident": 0.991462981939062,
+          "Property Damage": 0.006895837209862807,
+          "Personal Injury": 0.0015038993084398786,
+          "Fatal": 0.00013728154263528117
+        },
+        "pred": "No Accident",
+        "crash_pct": 0.8537,
+        "max_abs_x": 1.5466
+      }
+    },
+    {
+      "scenario": "12. Motorcycle (Citation)",
+      "v1": {
+        "probs": {
+          "No Accident": 0.33018866294768706,
+          "Property Damage": 0.004781735146076091,
+          "Personal Injury": 0.6650255345295013,
+          "Fatal": 4.067376735618759e-06
+        },
+        "pred": "Personal Injury",
+        "crash_pct": 66.9811,
+        "max_abs_x": 9.8323
+      },
+      "v2": {
+        "probs": {
+          "No Accident": 0.4863911043884879,
+          "Property Damage": 0.19651028513952695,
+          "Personal Injury": 0.3170951845300119,
+          "Fatal": 3.4259419732239807e-06
+        },
+        "pred": "No Accident",
+        "crash_pct": 51.3609,
+        "max_abs_x": 1.5466
+      }
+    },
+    {
+      "scenario": "13. Light Duty Truck (Citation)",
+      "v1": {
+        "probs": {
+          "No Accident": 0.8013878916420414,
+          "Property Damage": 0.1748145489204123,
+          "Personal Injury": 0.023792221713736874,
+          "Fatal": 5.337723809411783e-06
+        },
+        "pred": "No Accident",
+        "crash_pct": 19.8612,
+        "max_abs_x": 3.8125
+      },
+      "v2": {
+        "probs": {
+          "No Accident": 0.5855547036330235,
+          "Property Damage": 0.3386380583750772,
+          "Personal Injury": 0.07579304824419925,
+          "Fatal": 1.4189747699966644e-05
+        },
+        "pred": "No Accident",
+        "crash_pct": 41.4445,
+        "max_abs_x": 1.5466
+      }
+    },
+    {
+      "scenario": "14. Heavy Duty Truck / Bus (Citation)",
+      "v1": {
+        "probs": {
+          "No Accident": 0.6936392877183305,
+          "Property Damage": 0.18848142280737915,
+          "Personal Injury": 0.11774185457846019,
+          "Fatal": 0.0001374348958301558
+        },
+        "pred": "No Accident",
+        "crash_pct": 30.6361,
+        "max_abs_x": 9.7728
+      },
+      "v2": {
+        "probs": {
+          "No Accident": 0.3856329225287465,
+          "Property Damage": 0.3339248474036517,
+          "Personal Injury": 0.28043143426033595,
+          "Fatal": 1.0795807265893729e-05
+        },
+        "pred": "No Accident",
+        "crash_pct": 61.4367,
+        "max_abs_x": 1.5466
+      }
+    }
+  ]
+}

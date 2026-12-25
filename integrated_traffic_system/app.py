@@ -22,10 +22,13 @@ from PIL import Image
 
 from pipeline import (
     ASSETS_DIR,
+    DEFAULT_ANN_MODEL_FILENAME,
+    DEFAULT_PREPROCESSOR_FILENAME,
     MODELS_DIR,
     REGION_MODES,
     SAMPLE_IMAGES_DIR,
     MultimodalTrafficPipeline,
+    _get_visual_mapping,
     bridge_vision_to_tabular,
     generate_sample_images,
 )
@@ -597,12 +600,21 @@ def main() -> None:
 
             with st.expander("Commercial / HAZMAT Flags"):
                 is_heavy_default = effective_visual_class in {"truck", "bus"}
+                prev_heavy = st.session_state.get("prev_is_heavy_visual")
+                if "comm_veh_select" not in st.session_state or prev_heavy != is_heavy_default:
+                    st.session_state["comm_veh_select"] = "Yes" if is_heavy_default else "No"
+                    st.session_state["prev_is_heavy_visual"] = is_heavy_default
                 comm_veh = st.selectbox(
                     "Commercial Vehicle",
                     options=["No", "Yes"],
-                    index=1 if is_heavy_default else 0,
+                    key="comm_veh_select",
                 )
-                hazmat = st.selectbox("HAZMAT", options=["No", "Yes"], index=0)
+                hazmat = st.selectbox(
+                    "HAZMAT",
+                    options=["No", "Yes"],
+                    index=0,
+                    key="hazmat_select",
+                )
 
             # Montgomery County schema: Belts='Yes' indicates seatbelt violation (unrestrained)
             belts_violation_flag = "No" if seatbelt_worn == "Yes" else "Yes"
@@ -621,19 +633,39 @@ def main() -> None:
                 "HAZMAT": hazmat,
             }
 
+            current_input_signature = {
+                "visual_class": effective_visual_class,
+                "user_context": dict(user_context),
+            }
+
             predict_clicked = st.button(
                 "⚡ Assess Accident Severity",
                 type="primary",
                 use_container_width=True,
             )
 
-        # Compute bridged prediction
-        sev_result = bridge_vision_to_tabular(
-            predicted_class=effective_visual_class,
-            user_context=user_context,
-            models_dir=MODELS_DIR,
-        )
-        bridge_info = sev_result["bridge_summary"]
+        # Compute fresh prediction on first load or when button is clicked;
+        # otherwise keep last assessed snapshot and clearly flag stale inputs.
+        needs_initial_run = "last_sev_result" not in st.session_state
+        if needs_initial_run or predict_clicked:
+            fresh_result = bridge_vision_to_tabular(
+                predicted_class=effective_visual_class,
+                user_context=user_context,
+                models_dir=MODELS_DIR,
+            )
+            st.session_state["last_sev_result"] = fresh_result
+            st.session_state["last_sev_signature"] = current_input_signature
+            st.session_state["last_sev_seatbelt_worn"] = seatbelt_worn
+            st.session_state["last_sev_timestamp"] = datetime.now().isoformat(
+                timespec="seconds"
+            )
+
+        sev_result = st.session_state["last_sev_result"]
+        inputs_dirty = st.session_state["last_sev_signature"] != current_input_signature
+        live_bridge_info = {
+            "visual_class": effective_visual_class,
+            **_get_visual_mapping(effective_visual_class),
+        }
 
         # --- MIDDLE COLUMN: 2. CITATION MAPPING ---
         with col_bridge:
@@ -648,31 +680,54 @@ def main() -> None:
                 f"""
                 <div class="bridge-card">
                     <div class="bridge-title">Automated Citation Record{override_tag}</div>
-                    <p style="margin:0.35rem 0;"><strong>Detected Violation:</strong> <code>{bridge_info['visual_class']}</code></p>
-                    <p style="margin:0.35rem 0;"><strong>Enforcement Action:</strong> <code>{bridge_info['Violation Type']}</code></p>
-                    <p style="margin:0.35rem 0;"><strong>Vehicle Category:</strong> <code>{bridge_info['VehicleType']}</code></p>
-                    <p style="margin:0.35rem 0;"><strong>Statute Charge:</strong> <code>{bridge_info['Charge']}</code></p>
+                    <p style="margin:0.35rem 0;"><strong>Detected Violation:</strong> <code>{live_bridge_info['visual_class']}</code></p>
+                    <p style="margin:0.35rem 0;"><strong>Enforcement Action:</strong> <code>{live_bridge_info['Violation Type']}</code></p>
+                    <p style="margin:0.35rem 0;"><strong>Vehicle Category:</strong> <code>{live_bridge_info['VehicleType']}</code></p>
+                    <p style="margin:0.35rem 0;"><strong>Statute Charge:</strong> <code>{live_bridge_info['Charge']}</code></p>
                     <p style="margin:0.45rem 0 0 0;"><strong>Violation Description:</strong><br/>
-                    <span style="font-size:0.89rem; color:#1e293b;">{bridge_info['Description']}</span></p>
+                    <span style="font-size:0.89rem; color:#1e293b;">{live_bridge_info['Description']}</span></p>
                 </div>
                 """,
                 unsafe_allow_html=True,
             )
+            st.caption(
+                "ℹ️ The Tabular ANN consumes **Enforcement Action** (`Violation Type`) and "
+                "**Vehicle Category** (`VehicleType`) from this mapping. Statute `Charge` and "
+                "`Description` text are excluded from the 159-feature schema."
+            )
 
         # --- RIGHT COLUMN OUTPUT DISPLAY ---
         with col_tab:
+            if inputs_dirty:
+                st.warning(
+                    "⚠️ **Inputs changed since last assessment.** Click "
+                    "**⚡ Assess Accident Severity** above to refresh the severity prediction "
+                    "for the current Part 1 / Part 2 / Section 3 settings."
+                )
+
             pred_id = sev_result["predicted_class_id"]
             pred_label = sev_result["predicted_label"]
             probs = sev_result["class_probabilities"]
             style = RISK_STYLES[pred_id]
             op_risk = compute_operational_risk(probs)
+            assessed_sig = st.session_state["last_sev_signature"]
+            assessed_bridge = sev_result["bridge_summary"]
+            assessed_ts = st.session_state["last_sev_timestamp"]
+            assessed_seatbelt = st.session_state["last_sev_seatbelt_worn"]
+            stale_tag = (
+                ' <span style="background:#f59e0b;color:#fff;padding:0.12rem 0.5rem;'
+                'border-radius:999px;font-size:0.70rem;font-weight:800;margin-left:0.35rem;">'
+                'STALE — REFRESH</span>'
+                if inputs_dirty
+                else ""
+            )
 
             st.markdown(
                 f"""
-                <div class="risk-card" style="background:{style['bg']}; border-left: 6px solid {style['border']}; color:{style['text']};">
+                <div class="risk-card" style="background:{style['bg']}; border-left: 6px solid {style['border']}; color:{style['text']}; opacity:{'0.78' if inputs_dirty else '1.0'};">
                     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.35rem;">
                         <span style="font-size:0.78rem; font-weight:700; letter-spacing:0.05em; opacity:0.9;">
-                            {style['icon']} PREDICTED OUTCOME
+                            {style['icon']} PREDICTED OUTCOME{stale_tag}
                         </span>
                         <span style="background:{op_risk['badge_bg']}; color:{op_risk['badge_text']}; padding:0.18rem 0.6rem; border-radius:999px; font-size:0.76rem; font-weight:800; letter-spacing:0.04em;">
                             {op_risk['icon']} {op_risk['tier'].upper()}
@@ -684,6 +739,9 @@ def main() -> None:
                     <div style="font-size:0.83rem; margin-top:0.25rem; opacity:0.92;">
                         <strong>Combined Crash Risk:</strong> {op_risk['p_crash'] * 100:.1f}%
                         (Severe Injury/Fatal: {op_risk['p_severe'] * 100:.1f}%)
+                    </div>
+                    <div style="font-size:0.74rem; margin-top:0.25rem; opacity:0.78;">
+                        Assessed: <code>{assessed_ts}</code> · Class: <code>{assessed_bridge['visual_class']}</code> · Model: <code>{DEFAULT_ANN_MODEL_FILENAME}</code>
                     </div>
                 </div>
                 """,
@@ -702,15 +760,19 @@ def main() -> None:
             )
             st.pyplot(fig_sev, clear_figure=True)
 
-            # JSON export payload
+            # JSON export payload (aligned to the assessed snapshot)
             export_payload = {
-                "timestamp": datetime.now().isoformat(timespec="seconds"),
+                "timestamp": assessed_ts,
+                "model_version": {
+                    "ann_model": DEFAULT_ANN_MODEL_FILENAME,
+                    "preprocessor": DEFAULT_PREPROCESSOR_FILENAME,
+                },
                 "input_mode": source_mode,
                 "region_mode": region_mode,
                 "source_name": active_source_name,
                 "violation_detection": {
                     "predicted_class": detected_class,
-                    "effective_class_used": effective_visual_class,
+                    "effective_class_used": assessed_bridge["visual_class"],
                     "manual_override_used": manual_override_used,
                     "confidence": round(confidence, 6),
                     "top5": vision_out["top5"],
@@ -720,8 +782,8 @@ def main() -> None:
                         else {}
                     ),
                 },
-                "citation_mapping": bridge_info,
-                "stop_context": {**user_context, "Seatbelt Worn": seatbelt_worn},
+                "citation_mapping": assessed_bridge,
+                "stop_context": {**assessed_sig["user_context"], "Seatbelt Worn": assessed_seatbelt},
                 "severity_assessment": {
                     "predicted_class_id": pred_id,
                     "predicted_label": pred_label,
@@ -734,9 +796,10 @@ def main() -> None:
             st.download_button(
                 label="📥 Download Assessment Summary (JSON)",
                 data=json.dumps(export_payload, indent=2),
-                file_name=f"severity_assessment_{effective_visual_class}.json",
+                file_name=f"severity_assessment_{assessed_bridge['visual_class']}.json",
                 mime="application/json",
                 use_container_width=True,
+                disabled=inputs_dirty,
             )
 
     # =========================================================================

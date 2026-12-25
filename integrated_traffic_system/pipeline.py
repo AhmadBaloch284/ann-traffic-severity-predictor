@@ -31,6 +31,13 @@ MODELS_DIR = BASE_DIR / "models"
 ASSETS_DIR = BASE_DIR / "assets"
 SAMPLE_IMAGES_DIR = BASE_DIR / "sample_images"
 
+# Active Tabular ANN artifacts (v2 uses selective StandardScaler on 8 numeric cols only;
+# v1 files remain in models/ as backup)
+DEFAULT_ANN_MODEL_FILENAME = "best_ann_v2.keras"
+DEFAULT_PREPROCESSOR_FILENAME = "preprocessor_v2.pkl"
+DEFAULT_SCALER_FILENAME = "scaler_v2.pkl"
+DEFAULT_FEATURE_COLUMNS_FILENAME = "feature_columns_v2.pkl"
+
 DAY_NAME_TO_INT: Dict[str, int] = {
     "monday": 0,
     "tuesday": 1,
@@ -953,21 +960,23 @@ _PREPROCESSOR_CACHE: Dict[str, Dict[str, Any]] = {}
 def load_tabular_artifacts(
     models_dir: Union[str, Path] = MODELS_DIR,
     force_reload: bool = False,
+    model_filename: str = DEFAULT_ANN_MODEL_FILENAME,
+    preprocessor_filename: str = DEFAULT_PREPROCESSOR_FILENAME,
 ) -> Tuple[Any, Dict[str, Any]]:
     """Load and cache Part 2 Keras ANN model and fitted 159-feature preprocessor."""
     import tensorflow as tf
 
     mdir = Path(models_dir).resolve()
-    key = str(mdir)
+    key = f"{mdir}|{model_filename}|{preprocessor_filename}"
 
     if force_reload or key not in _ANN_MODEL_CACHE:
-        ann_path = mdir / "best_ann.keras"
+        ann_path = mdir / model_filename
         if not ann_path.exists():
             raise FileNotFoundError(f"Tabular ANN model not found: {ann_path}")
         _ANN_MODEL_CACHE[key] = tf.keras.models.load_model(ann_path)
 
     if force_reload or key not in _PREPROCESSOR_CACHE:
-        prep_path = mdir / "preprocessor.pkl"
+        prep_path = mdir / preprocessor_filename
         if not prep_path.exists():
             raise FileNotFoundError(f"Preprocessor pickle not found: {prep_path}")
         _PREPROCESSOR_CACHE[key] = joblib.load(prep_path)
@@ -993,6 +1002,8 @@ def bridge_vision_to_tabular(
     predicted_class: str,
     user_context: Optional[Dict[str, Any]] = None,
     models_dir: Union[str, Path] = MODELS_DIR,
+    model_filename: str = DEFAULT_ANN_MODEL_FILENAME,
+    preprocessor_filename: str = DEFAULT_PREPROCESSOR_FILENAME,
 ) -> Dict[str, Any]:
     """Bridge Part 1 visual detection to Part 2 Montgomery County tabular attributes & predict severity.
 
@@ -1000,7 +1011,9 @@ def bridge_vision_to_tabular(
         predicted_class: Top-1 class label predicted by VisionClassifier (23 classes).
         user_context: Situational stop context dict (Belts, Alcohol, Work Zone, Hour, DayOfWeek,
             SubAgency, Color, Year, State, Commercial Vehicle, HAZMAT, Month, Make, Race, Gender, etc.).
-        models_dir: Path to models/ containing best_ann.keras and preprocessor.pkl.
+        models_dir: Path to models/ containing best_ann_v2.keras and preprocessor_v2.pkl.
+        model_filename: Keras model filename inside models_dir (defaults to v2).
+        preprocessor_filename: Preprocessor pickle filename inside models_dir (defaults to v2).
 
     Returns:
         Dict with:
@@ -1068,7 +1081,11 @@ def bridge_vision_to_tabular(
     if "Time Of Stop" in ctx and ctx["Time Of Stop"]:
         mapped_features["Time Of Stop"] = ctx["Time Of Stop"]
 
-    model, preprocessor = load_tabular_artifacts(models_dir=models_dir)
+    model, preprocessor = load_tabular_artifacts(
+        models_dir=models_dir,
+        model_filename=model_filename,
+        preprocessor_filename=preprocessor_filename,
+    )
     X_row = transform_raw_record(mapped_features, preprocessor)
 
     probs = model.predict(X_row, verbose=0)[0].astype(float)
@@ -1102,14 +1119,23 @@ def bridge_vision_to_tabular(
 class MultimodalTrafficPipeline:
     """End-to-end multimodal inference pipeline combining Part 1 Vision + Part 2 Tabular ANN."""
 
-    def __init__(self, models_dir: Union[str, Path] = MODELS_DIR) -> None:
+    def __init__(
+        self,
+        models_dir: Union[str, Path] = MODELS_DIR,
+        ann_model_filename: str = DEFAULT_ANN_MODEL_FILENAME,
+        preprocessor_filename: str = DEFAULT_PREPROCESSOR_FILENAME,
+    ) -> None:
         self.models_dir = Path(models_dir)
+        self.ann_model_filename = ann_model_filename
+        self.preprocessor_filename = preprocessor_filename
         self.vision = VisionClassifier(
             checkpoint_path=self.models_dir / "best_resnet18.pth",
             class_names_path=self.models_dir / "class_names.json",
         )
         self.ann_model, self.preprocessor = load_tabular_artifacts(
-            models_dir=self.models_dir
+            models_dir=self.models_dir,
+            model_filename=self.ann_model_filename,
+            preprocessor_filename=self.preprocessor_filename,
         )
 
     def run(
@@ -1128,6 +1154,8 @@ class MultimodalTrafficPipeline:
             predicted_class=active_class,
             user_context=user_context,
             models_dir=self.models_dir,
+            model_filename=self.ann_model_filename,
+            preprocessor_filename=self.preprocessor_filename,
         )
         return {
             "vision": vision_result,
