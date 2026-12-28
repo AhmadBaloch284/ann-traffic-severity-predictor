@@ -22,3 +22,8 @@ See `integrated_traffic_system/FINAL_PROJECT_REPORT.md` and `member2_severity_pr
 ## Notes
 
 Large artifacts are not stored in this repository: the raw Montgomery County traffic-violations dataset, trained model weights/checkpoints, virtual environments, caches, and plot/sample images are excluded via `.gitignore`. Use `member2_severity_predictor/src/download_data.py` to fetch the dataset and the notebooks to retrain the models.
+
+
+## Model files note
+
+The v2 trained model files (`.keras` / `.pkl`) are **not** included in this repository, so a fresh clone cannot run the v2 model directly. Use `retrain_ann_fixed.py` in the severity predictor folder to retrain, or place the trained model files from the original machine into the expected paths before running `app.py`.
